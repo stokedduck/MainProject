@@ -1,0 +1,9 @@
+For admin 
+
+username : admin
+password : admin@123A
+
+
+for customer: 
+username : Ramkumar
+password : ram@123R

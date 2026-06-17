@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700");
+
+/* Layout */
+#maindashboardcontainer{
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+}
+
+
+
+.dashboard_content_container{
+  flex: 1;
+  width: 100%;
+  min-height: 100vh;
+  background: #fafafa;
+}
+
+.dashboard_content{
+  padding: 20px 12px;
+}
+
+/* Sidebar */
+#sidebar{
+  min-width: 250px;
+  max-width: 250px;
+  min-height: 100vh;
+  background: #343a40;
+  color: #fff;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+#sidebar.active {
+  margin-left: -250px;
+}
+
+#sidebar .sidebar-header{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: #2f3640;
+}
+
+#sidebar ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#sidebar ul.components{
+  padding: 10px 0;
+}
+
+#sidebar ul li a{
+  display: block;
+  padding: 12px 18px;
+  color: #ddd;
+  text-decoration: none;
+}
+#sidebar ul li a:hover{
+  color: #217cd1;
+  background: #fff;
+}
+
+/* Typography */
+body{
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fafafa;
+}
+div h3{
+  font-size: 40px;
+  color: #217cd1;
+  font-weight: bold;
+  margin: 10px 0;
+}
+.username{
+  font-weight: 500;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 992px){
+  #sidebar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    margin-left: -250px;
+  }
+  #sidebar.active{
+    margin-left: 0;
+  }
+  .dashboard_content{
+    padding: 16px 10px;
+  }
+}
+@media (max-width: 576px){
+  div h3{ font-size: 28px; }
+}

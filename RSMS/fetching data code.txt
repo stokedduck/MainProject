@@ -1,0 +1,42 @@
+<?php 
+
+                                                        if (isset($_POST['submit'])){
+                                                    
+                                                        $select_product = $_POST['billingItem'];
+
+                                                        require_once 'C:/xampp/htdocs/mainProject/RSMS/connection.php';
+                                                        $sql = "SELECT productId, p_name, p_unit, op_qty, op_rate FROM `product` where p_name = '$select_product'";
+                                                        $prepared = $mysqli->prepare($sql);
+                                                        $prepared->execute();
+                                                        $show = $prepared->get_result();
+
+                                                        ?>
+                                                        <?php
+                                                        if ($show -> num_rows > 0 ) {
+                                                            $sn = 1;
+                                                           while($data = $show->fetch_assoc()){
+                                                        
+                                                        ?>
+                                                            <tr>
+                                                                   <td><?php echo $sn; ?> </td>
+                                                                   <td><input type="number" name="" value="<?php echo $data['productId'];?>" class="form-control" disabled></td>
+                                                                   <td><input type="text" name="" value="<?php echo $data['p_name']; ?> " class="form-control" disabled></td>
+                                                                   <td><input type="text" name="" value="<?php echo $data['p_unit']; ?>" class="form-control" disabled></td>
+                                                                   <td><input type="number" value="<?php echo $data['op_qty']; ?>" class="form-control"></td>
+
+                                                                   <td><input type="number" value="<?php echo $data['op_rate']; ?>" class="form-control" disabled> </td>
+                                                                    <td><?php echo $data['op_qty']*$data['op_rate'];?></td>
+                                                                    
+                                                                <tr>
+                                                                    <?php
+                                                                      $sn++;}
+                                                                    } else { 
+                                                                      ?>
+                                                                    <tr>
+                                                                        <td colspan="8">No data found</td>
+                                                                    </tr>
+
+                                                                    <?php } ?>
+                                                                </tr>
+                                                            </tr>
+                                                        <?php } ?>
